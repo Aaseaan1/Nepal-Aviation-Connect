@@ -1,0 +1,13 @@
+{% extends 'aviation/base.html' %}
+{% load static %}
+{% block title %}Aviation Notices · Nepal Aviation Connect{% endblock %}
+{% block content %}
+<section class="page-heading notices-heading"><p class="eyebrow">STAY INFORMED</p><h1>Aviation Notices</h1><p>Updates published by the Nepal Aviation Connect team.</p></section>
+<section class="listing">
+  {% for notice in notices %}
+    <article class="notice-card"><p class="eyebrow">{% now "M j, Y" %}</p><h2>{{ notice.title }}</h2><p class="notice-meta">{{ notice.get_notice_type_display }}{% if notice.airport %} · {{ notice.airport }}{% endif %}{% if notice.expires_at %} · Expires {{ notice.expires_at|date:"M j, Y" }}{% endif %}</p><p>{{ notice.description|linebreaksbr }}</p></article>
+  {% empty %}
+    <div class="empty-state"><span class="feature-icon">◷</span><h2>No notices published</h2><p>Published notices will be shown here. This site is not connected to official aviation alert feeds.</p></div>
+  {% endfor %}
+</section>
+{% endblock %}

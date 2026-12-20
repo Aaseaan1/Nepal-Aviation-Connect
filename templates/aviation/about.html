@@ -1,0 +1,40 @@
+{% extends 'aviation/base.html' %}
+{% load static %}
+{% block title %}About Us · Nepal Aviation Connect{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <p class="eyebrow">ABOUT NEPAL AVIATION CONNECT</p>
+  <h1>About Us</h1>
+</section>
+<section class="content-section" style="max-width: 800px;">
+  <article class="listing-card" style="flex-direction: column; text-align: center; padding: 40px;">
+    <h1 style="text-align: center; width: 100%;">Connecting Nepal through Aviation</h1>
+    <p style="margin-top: 16px; font-size: 16px; line-height: 1.8; color: var(--muted);">
+      Nepal Aviation Connect was created to make aviation information accessible to everyone whether you're a frequent traveler, a first-time flyer, or someone supporting a loved one's journey. 
+      We bring together airport directories, real-time flight information, aviation notices, 
+      weather updates, and passenger support resources in one reliable platform.
+    </p>
+  </article>
+
+  <div class="section-heading" style="margin-top: 40px; text-align: center;">
+    <h2 style="width: 100%;">Our Mission</h2>
+  </div>
+  <article class="listing-card" style="flex-direction: column; padding: 32px; text-align: center;">
+    <p style="font-size: 15px; line-height: 1.8; color: var(--ink);">
+      To provide accurate, timely, and easy-to-access aviation information that helps people 
+      travel confidently within and beyond Nepal. We believe that reliable information is the 
+      foundation of a smooth journey.
+    </p>
+  </article>
+
+  <div class="section-heading" style="margin-top: 48px; text-align: center;">
+    <h2 style="width: 100%;">Contact</h2>
+  </div>
+  <article class="listing-card" style="flex-direction: column; padding: 32px; text-align: center;">
+    <p style="font-size: 15px; line-height: 1.8; color: var(--muted);">
+      For inquiries, feedback, or partnership opportunities, please reach out through our
+      <a href="{% url 'support' %}" style="color: var(--teal-dark); font-weight: 600;">Passenger Support</a> page.
+    </p>
+  </article>
+</section>
+{% endblock %}

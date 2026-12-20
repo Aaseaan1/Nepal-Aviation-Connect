@@ -1,0 +1,50 @@
+{% extends 'aviation/base.html' %}
+{% block title %}Passenger Support · Nepal Aviation Connect{% endblock %}
+{% block content %}
+<section class="page-heading support-heading">
+  <h1>Passenger Support</h1>
+  <p>Find useful information and resources to help plan your journey.</p>
+</section>
+<section class="support-layout" aria-labelledby="support-form-title">
+  <div class="support-note">
+    <p class="eyebrow">CONTACT OUR TEAM</p>
+    <h2 id="support-form-title">Have a question?</h2>
+    <p>Send an enquiry, complaint, or feedback. Your message will appear in the staff Passenger Message inbox.</p>
+  </div>
+  <form class="support-form" method="post">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="field-error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+    <div class="form-field">
+      <label for="{{ form.subject.id_for_label }}">Subject</label>
+      {{ form.subject }}
+      {% if form.subject.errors %}<div class="field-error" role="alert">{{ form.subject.errors }}</div>{% endif %}
+    </div>
+    <div class="form-field">
+      <label for="{{ form.name.id_for_label }}">Name</label>
+      {{ form.name }}
+      {% if form.name.errors %}<div class="field-error" role="alert">{{ form.name.errors }}</div>{% endif %}
+    </div>
+    <div class="form-field">
+      <label for="{{ form.email.id_for_label }}">Email</label>
+      {{ form.email }}
+      {% if form.email.errors %}<div class="field-error" role="alert">{{ form.email.errors }}</div>{% endif %}
+    </div>
+    <div class="form-field">
+      <label for="{{ form.category.id_for_label }}">Category</label>
+      {{ form.category }}
+      {% if form.category.errors %}<div class="field-error" role="alert">{{ form.category.errors }}</div>{% endif %}
+    </div>
+    <div class="form-field">
+      <label for="{{ form.rating.id_for_label }}">Rating (optional)</label>
+      {{ form.rating }}
+      {% if form.rating.errors %}<div class="field-error" role="alert">{{ form.rating.errors }}</div>{% endif %}
+    </div>
+    <div class="form-field">
+      <label for="{{ form.message.id_for_label }}">Message</label>
+      {{ form.message }}
+      {% if form.message.errors %}<div class="field-error" role="alert">{{ form.message.errors }}</div>{% endif %}
+    </div>
+    <button class="button button-navy" type="submit">Submit Enquiry</button>
+  </form>
+</section>
+{% endblock %}

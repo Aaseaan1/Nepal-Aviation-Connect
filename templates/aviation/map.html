@@ -1,0 +1,63 @@
+{% extends 'aviation/base.html' %}
+{% load static %}
+{% block title %}Airport Map · Nepal Aviation Connect{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+{% endblock %}
+{% block content %}
+<section class="page-heading map-heading">
+  <p class="eyebrow">EXPLORE NEPAL</p>
+  <h1>Airport Map</h1>
+  <p>Select a marker to see airport details. Locations are approximate.</p>
+</section>
+<section class="map-section">
+  <div id="airport-map" class="airport-map" role="application" aria-label="Interactive map of Nepal airports"></div>
+  <p id="map-status" class="data-disclosure" role="status">Loading map…</p>
+  <div class="map-airport-list">
+    {% for airport in map_airports %}
+      <article class="map-airport-card">
+        <span class="airport-code">{{ airport.iata_code|default:airport.icao_code|default:"—" }}</span>
+        <div><h2>{{ airport.name }}</h2><p>{{ airport.location }}</p></div>
+      </article>
+    {% empty %}
+      <div class="empty-state"><h2>No mapped airports</h2><p>Add latitude and longitude to airport records in Admin to display map locations.</p></div>
+    {% endfor %}
+  </div>
+  <p class="data-disclosure">Map tiles © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>. Airport coordinates are approximate and managed by the project team.</p>
+</section>
+{{ map_airports|json_script:"map-airports-data" }}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+  const airports = JSON.parse(document.getElementById('map-airports-data').textContent);
+  const mapStatus = document.getElementById('map-status');
+
+  if (!window.L) {
+    mapStatus.textContent = 'The interactive map library could not be loaded. Airport locations remain listed below.';
+  } else if (airports.length === 0) {
+    mapStatus.textContent = 'No airport coordinates are available yet. Add them in Admin to populate the map.';
+  } else {
+    const map = L.map('airport-map').setView([27.7, 85.3], 7);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
+    }).addTo(map);
+
+    const markers = airports.map((airport) => {
+      const marker = L.marker([Number(airport.latitude), Number(airport.longitude)]).addTo(map);
+      const popup = document.createElement('div');
+      const name = document.createElement('strong');
+      const location = document.createElement('p');
+      name.textContent = `${airport.name} (${airport.iata_code || airport.icao_code || '—'})`;
+      location.textContent = airport.location;
+      popup.append(name, location);
+      marker.bindPopup(popup);
+      return marker;
+    });
+
+    if (markers.length > 1) {
+      map.fitBounds(L.featureGroup(markers).getBounds().pad(0.15));
+    }
+    mapStatus.textContent = `${markers.length} airport location${markers.length === 1 ? '' : 's'} shown.`;
+  }
+</script>
+{% endblock %}

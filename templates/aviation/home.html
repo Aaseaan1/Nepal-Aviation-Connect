@@ -1,0 +1,60 @@
+{% extends 'aviation/base.html' %}
+{% load static %}
+{% block title %}Nepal Aviation Connect · Plan with confidence{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">YOUR JOURNEY, CONNECTED</p>
+    <h1>Discover Nepal.<br><span>Fly with confidence.</span></h1>
+    <p class="hero-intro">Find airport information, aviation updates and passenger support in one place.</p>
+    <div class="hero-actions">
+      <a class="button button-light" href="{% url 'airports' %}">Explore airports <span aria-hidden="true">→</span></a>
+      <a class="button button-navy" href="{% url 'support' %}">Get passenger support</a>
+    </div>
+  </div>
+  <div class="hero-art">
+    <img src="{% static 'aviation/nepal-aviation-connect-logo.png' %}" alt="Nepal Aviation Connect logo with an aircraft flying above the Himalayas and Kathmandu landmarks">
+  </div>
+</section>
+<section class="home-search" aria-label="Search aviation information">
+  <form action="{% url 'search' %}" method="get" role="search">
+    <label for="site-search">Search airports, flights and notices</label>
+    <div class="search-controls">
+      <input id="site-search" type="search" name="q" placeholder="Try an airport name, code or flight number" required>
+      <button class="button button-navy" type="submit">Search</button>
+    </div>
+  </form>
+</section>
+<section class="content-section">
+  <div class="section-heading journey-heading">
+    <div><p class="eyebrow">A BETTER WAY TO GET THERE</p><h2>Everything for your journey</h2></div>
+    <p>One starting point for essential aviation information across Nepal.</p>
+  </div>
+  <div class="feature-grid">
+    <a class="feature-card" href="{% url 'airports' %}">
+      <span class="feature-icon">⌖</span><h3>Airport directory</h3>
+      <p>Browse airport locations, contacts and facilities from across Nepal.</p><span class="card-link">View airports →</span>
+    </a>
+    <a class="feature-card" href="{% url 'notices' %}">
+      <span class="feature-icon">◷</span><h3>Aviation notices</h3>
+      <p>Keep up with published travel notices and important updates.</p><span class="card-link">Read notices →</span>
+    </a>
+    <a class="feature-card" href="{% url 'support' %}">
+      <span class="feature-icon">↗</span><h3>Passenger support</h3>
+      <p>Find quick links to airport, flight, and aviation notice information.</p><span class="card-link">Explore support resources →</span>
+    </a>
+    <a class="feature-card" href="{% url 'weather' %}">
+      <span class="feature-icon">☼</span><h3>Airport weather</h3>
+      <p>Check current weather conditions near listed Nepal airports.</p><span class="card-link">View weather →</span>
+    </a>
+    <a class="feature-card" href="{% url 'airport_map' %}">
+      <span class="feature-icon">⌖</span><h3>Airport map</h3>
+      <p>Explore airport locations across Nepal on an interactive map.</p><span class="card-link">Open map →</span>
+    </a>
+    <a class="feature-card" href="{% url 'flights' %}">
+      <span class="feature-icon">✈</span><h3>Flight information</h3>
+      <p>Review administrator-maintained flight times and statuses.</p><span class="card-link">View flights →</span>
+    </a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create Account · Nepal Aviation Connect</title>
+  <link rel="stylesheet" href="{% static 'aviation/admin-portal.css' %}?v=14">
+<script src="{% static 'aviation/theme.js' %}"></script>
+</head>
+<body class="portal-login-page">
+  <main class="login-layout">
+    <section class="login-intro">
+      <div>
+        <a class="portal-brand" href="{% url 'home' %}">Nepal Aviation Connect</a>
+        <h1>Create Account</h1>
+        <p class="login-description">Register as staff to manage airport information, notices and passenger messages.</p>
+      </div>
+    </section>
+    <section class="login-panel">
+      <div class="login-card">
+        <img class="login-logo" src="{% static 'aviation/nepal-aviation-connect-logo.png' %}" alt="Nepal Aviation Connect logo">
+        <p class="portal-eyebrow">ADMIN SIGN UP</p>
+        <h2>Create your account</h2>
+        <form method="post">
+          {% csrf_token %}
+          {% if form.non_field_errors %}
+            <div class="form-errors" role="alert">{{ form.non_field_errors }}</div>
+          {% endif %}
+          {% for field in form %}
+            <div class="portal-field">
+              <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+              {{ field }}
+              {% if field.errors %}<div class="field-errors">{{ field.errors }}</div>{% endif %}
+            </div>
+          {% endfor %}
+          <button class="portal-button" type="submit">Create Account <span aria-hidden="true">→</span></button>
+        </form>
+        <a class="back-link" href="{% url 'portal_login' %}">← Already have an account? Sign in</a>
+        <a class="back-link" href="{% url 'home' %}">← Back to the website</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

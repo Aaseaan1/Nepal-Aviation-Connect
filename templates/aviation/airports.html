@@ -1,0 +1,33 @@
+{% extends 'aviation/base.html' %}
+{% block title %}Airport Directory · Nepal Aviation Connect{% endblock %}
+{% block content %}
+<section class="page-heading airport-heading"><p class="eyebrow">EXPLORE NEPAL</p><h1>Airport Directory</h1><p>Browse Nepal's airports by name and code.</p></section>
+<section class="listing airport-directory-grid">
+  {% for airport in airports %}
+    <details class="listing-card airport-directory-card">
+      <summary class="airport-directory-summary">
+        <div class="airport-code">{{ airport.iata_code|default:airport.icao_code|default:"—" }}</div>
+        <h2>{{ airport.name }}</h2>
+        <span class="airport-details-hint">View full details</span>
+        <span class="airport-details-close-hint">Hide details</span>
+      </summary>
+      <div class="airport-details">
+        <h3>Full details</h3>
+        <dl class="airport-detail-list">
+          <div><dt>IATA code</dt><dd>{{ airport.iata_code|default:"Not listed" }}</dd></div>
+          <div><dt>ICAO code</dt><dd>{{ airport.icao_code|default:"Not listed" }}</dd></div>
+          <div><dt>Location</dt><dd>{{ airport.location }}</dd></div>
+          {% if airport.province %}<div><dt>Province</dt><dd>{{ airport.province }}</dd></div>{% endif %}
+          <div><dt>Country</dt><dd>{{ airport.country }}</dd></div>
+          {% if airport.phone %}<div><dt>Contact Number</dt><dd>{{ airport.phone }}</dd></div>{% endif %}
+          {% if airport.email %}<div><dt>Email</dt><dd><a href="mailto:{{ airport.email }}">{{ airport.email }}</a></dd></div>{% endif %}
+          {% if airport.services %}<div><dt>Services</dt><dd>{{ airport.services }}</dd></div>{% endif %}
+          {% if airport.description %}<div><dt>Description</dt><dd>{{ airport.description }}</dd></div>{% endif %}
+        </dl>
+      </div>
+    </details>
+  {% empty %}
+    <div class="empty-state"><span class="feature-icon">⌖</span><h2>Airport information is coming soon</h2><p>Airport records will appear here once they are added by an administrator.</p></div>
+  {% endfor %}
+</section>
+{% endblock %}

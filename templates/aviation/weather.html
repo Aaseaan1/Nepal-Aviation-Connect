@@ -1,0 +1,114 @@
+{% extends 'aviation/base.html' %}
+{% block title %}Airport Weather · Nepal Aviation Connect{% endblock %}
+{% block content %}
+<section class="page-heading weather-heading">
+  <p class="eyebrow">CURRENT CONDITIONS</p>
+  <h1>Airport Weather</h1>
+  <p>Weather near Nepal airports. Recorded airport weather is shown where available; otherwise current conditions are provided by Open-Meteo. Not for operational flight decisions.</p>
+</section>
+<section class="weather-section">
+  {% if weather_airports %}
+    <div class="weather-grid">
+      {% for airport in weather_airports %}
+        <article class="weather-card" id="weather-airport-{{ airport.id }}">
+          <div class="airport-code">{{ airport.iata_code|default:airport.icao_code|default:"—" }}</div>
+          <div>
+            <h2>{{ airport.name }}</h2>
+            {% if airport.latest_weather %}
+              <p class="weather-state">{{ airport.latest_weather.weather_condition }}</p>
+              <dl class="weather-details">
+                <div><dt>Temperature</dt><dd>{{ airport.latest_weather.temperature }} °C</dd></div>
+                <div><dt>Wind Speed</dt><dd>{{ airport.latest_weather.wind_speed }} km/h</dd></div>
+                <div><dt>Visibility</dt><dd>{{ airport.latest_weather.visibility }} km</dd></div>
+                <div><dt>Humidity</dt><dd>{{ airport.latest_weather.humidity }}%</dd></div>
+              </dl>
+              <p class="weather-time muted">Recorded {{ airport.latest_weather.recorded_at|date:"M j, Y · g:i A" }} · Weather #{{ airport.latest_weather.id }}</p>
+            {% else %}
+              <p class="weather-state" data-weather-state role="status">Loading current conditions…</p>
+              <dl class="weather-details" hidden>
+                <div><dt>Temperature</dt><dd data-weather-temperature></dd></div>
+                <div><dt>Feels like</dt><dd data-weather-apparent></dd></div>
+                <div><dt>Humidity</dt><dd data-weather-humidity></dd></div>
+                <div><dt>Wind Speed</dt><dd data-weather-wind></dd></div>
+                <div><dt>Visibility</dt><dd data-weather-visibility></dd></div>
+                <div><dt>Precipitation</dt><dd data-weather-precipitation></dd></div>
+              </dl>
+              <p class="weather-time muted" data-weather-time></p>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state"><span class="feature-icon">☼</span><h2>Weather locations are not configured</h2><p>An administrator must add coordinates to airport records before weather can be shown.</p></div>
+  {% endif %}
+  <p class="data-disclosure">Where no recorded weather exists for an airport, weather is fetched from <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> when this page loads. If the service is unavailable, the page will show an error for that airport.</p>
+</section>
+{{ live_weather_airports|json_script:"weather-airports-data" }}
+<script>
+  const weatherCodes = {
+    0: 'Clear sky', 1: 'Mainly clear', 2: 'Partly cloudy', 3: 'Overcast',
+    45: 'Fog', 48: 'Rime fog', 51: 'Light drizzle', 53: 'Moderate drizzle',
+    55: 'Dense drizzle', 56: 'Freezing drizzle', 57: 'Dense freezing drizzle',
+    61: 'Slight rain', 63: 'Moderate rain', 65: 'Heavy rain',
+    66: 'Light freezing rain', 67: 'Heavy freezing rain', 71: 'Slight snow',
+    73: 'Moderate snow', 75: 'Heavy snow', 77: 'Snow grains',
+    80: 'Slight rain showers', 81: 'Moderate rain showers', 82: 'Violent rain showers',
+    85: 'Slight snow showers', 86: 'Heavy snow showers', 95: 'Thunderstorm',
+    96: 'Thunderstorm with slight hail', 99: 'Thunderstorm with heavy hail'
+  };
+  const weatherAirports = JSON.parse(document.getElementById('weather-airports-data').textContent);
+
+  async function loadAirportWeather(airport) {
+    const card = document.getElementById(`weather-airport-${airport.id}`);
+    const status = card.querySelector('[data-weather-state]');
+    const details = card.querySelector('.weather-details');
+    const params = new URLSearchParams({
+      latitude: airport.latitude,
+      longitude: airport.longitude,
+      current: 'temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m',
+      hourly: 'visibility',
+      timezone: 'auto'
+    });
+
+    try {
+      const response = await fetch(`https://api.open-meteo.com/v1/forecast?${params}`);
+      if (!response.ok) {
+        throw new Error(`Weather service returned ${response.status}`);
+      }
+      const data = await response.json();
+      if (!data.current || !data.current_units) {
+        throw new Error('Weather response did not include current conditions');
+      }
+
+      const current = data.current;
+      let visibilityText = '—';
+      if (data.hourly && data.hourly.time && data.hourly.visibility) {
+        let visibilityIndex = data.hourly.time.lastIndexOf(current.time);
+        if (visibilityIndex < 0) {
+          visibilityIndex = data.hourly.time.findLastIndex((time) => time <= current.time);
+        }
+        if (visibilityIndex >= 0 && data.hourly.visibility[visibilityIndex] != null) {
+          const visibilityUnit = (data.hourly_units && data.hourly_units.visibility) || 'm';
+          visibilityText = `${data.hourly.visibility[visibilityIndex]} ${visibilityUnit}`;
+        }
+      }
+      status.textContent = weatherCodes[current.weather_code] || 'Current conditions';
+      card.querySelector('[data-weather-temperature]').textContent = `${current.temperature_2m} ${data.current_units.temperature_2m}`;
+      card.querySelector('[data-weather-apparent]').textContent = `${current.apparent_temperature} ${data.current_units.apparent_temperature}`;
+      card.querySelector('[data-weather-humidity]').textContent = `${current.relative_humidity_2m}${data.current_units.relative_humidity_2m}`;
+      card.querySelector('[data-weather-wind]').textContent = `${current.wind_speed_10m} ${data.current_units.wind_speed_10m}`;
+      card.querySelector('[data-weather-visibility]').textContent = visibilityText;
+      card.querySelector('[data-weather-precipitation]').textContent = `${current.precipitation} ${data.current_units.precipitation}`;
+      card.querySelector('[data-weather-time]').textContent = `Updated ${current.time.replace('T', ' ')}`;
+      details.hidden = false;
+    } catch (error) {
+      console.error(`Unable to load weather for ${airport.iata_code || airport.name}:`, error);
+      status.textContent = 'Weather update unavailable. Please try again later.';
+      status.classList.add('weather-error');
+    }
+  }
+
+  weatherAirports.forEach(loadAirportWeather);
+</script>
+{% endblock %}

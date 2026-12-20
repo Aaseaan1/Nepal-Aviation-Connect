@@ -1,0 +1,54 @@
+{% extends 'aviation/base.html' %}
+{% load static %}
+{% block title %}Search · Nepal Aviation Connect{% endblock %}
+{% block content %}
+<section class="page-heading search-heading">
+  <p class="eyebrow">FIND INFORMATION</p>
+  <h1>Search</h1>
+  <form class="search-page-form" action="{% url 'search' %}" method="get" role="search">
+    <label class="visually-hidden" for="search-query">Search airports, flights and notices</label>
+    <input id="search-query" type="search" name="q" value="{{ query }}" placeholder="Airport, flight or notice" required>
+    <button class="button button-navy" type="submit">Search</button>
+  </form>
+</section>
+<section class="search-results">
+  {% if query %}
+    {% if not airports and not flights and not notices %}
+      <div class="empty-state"><h2>No results found</h2><p>Try a different airport, flight number or notice keyword.</p></div>
+    {% endif %}
+    {% if airports %}
+      <div class="result-section"><h2>Airports</h2>
+        {% for airport in airports %}
+          <article class="result-card"><span class="airport-code">{{ airport.iata_code|default:"NP" }}</span><div><h3>{{ airport.name }}</h3><p>{{ airport.location }}</p><a class="card-link" href="{% url 'airports' %}">Open Airport Directory →</a></div></article>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% if flights %}
+      <div class="result-section"><h2>Flights</h2>
+        {% for flight in flights %}
+          <article class="result-card"><span class="airport-code flight-airline-icon" role="img" aria-label="{{ flight.airline }}">
+            {% if flight.airline|lower == 'buddha air' %}
+              <img class="flight-airline-logo" src="{% static 'aviation/airlines/buddha-air.png' %}" alt="" aria-hidden="true">
+            {% elif flight.airline|lower == 'yeti airlines' %}
+              <img class="flight-airline-logo" src="{% static 'aviation/airlines/yeti-airlines.png' %}" alt="" aria-hidden="true">
+            {% elif flight.airline|lower == 'shree airlines' %}
+              <img class="flight-airline-logo" src="{% static 'aviation/airlines/shree-airlines.png' %}" alt="" aria-hidden="true">
+            {% else %}
+              {{ flight.airline|slice:":1"|upper }}
+            {% endif %}
+          </span><div><h3>{{ flight.flight_number }}</h3><p>{{ flight.origin.iata_code }} → {{ flight.destination.iata_code }} · {{ flight.estimated_status_display }}</p><a class="card-link" href="{% url 'flights' %}">Open Flights →</a></div></article>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% if notices %}
+      <div class="result-section"><h2>Aviation Notices</h2>
+        {% for notice in notices %}
+          <article class="result-card"><span class="feature-icon">◷</span><div><h3>{{ notice.title }}</h3><p>{{ notice.get_notice_type_display }}{% if notice.airport %} · {{ notice.airport }}{% endif %}</p><p>{{ notice.description|truncatewords:30 }}</p><a class="card-link" href="{% url 'notices' %}">Open Aviation Notices →</a></div></article>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% else %}
+    <div class="empty-state"><h2>Search aviation information</h2><p>Enter an airport, flight or published notice keyword to get started.</p></div>
+  {% endif %}
+</section>
+{% endblock %}

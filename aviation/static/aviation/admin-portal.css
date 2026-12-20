@@ -1,0 +1,263 @@
+:root {
+  color-scheme: light;
+  --portal-navy: #0b1f45;
+  --portal-ink: #1d2c3b;
+  --portal-muted: #74818d;
+  --portal-teal: #087c78;
+  --portal-tint: #eaf2fb;
+  --portal-surface: #ffffff;
+  --portal-paper: #f4f7f6;
+  --portal-line: #e4e9e7;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --portal-navy: #081a36;
+  --portal-ink: #e9f1f4;
+  --portal-muted: #a3b8c4;
+  --portal-teal: #2dd4bf;
+  --portal-tint: #16324a;
+  --portal-surface: #112535;
+  --portal-paper: #0a1520;
+  --portal-line: #263d52;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--portal-ink); background: var(--portal-paper); font-family: 'DM Sans', Arial, sans-serif; }
+a { color: inherit; text-decoration: none; }
+.portal-header { position: relative; z-index: 1; display: flex; height: 72px; align-items: center; justify-content: space-between; border-bottom: 1px solid #ffffff20; padding: 0 max(calc((100vw - 1320px) / 2), 5vw); background: var(--portal-navy); color: white; }
+.portal-brand { display: inline-flex; align-items: center; color: inherit; font-family: 'Apple Chancery', 'URW Chancery L', cursive; font-size: 19px; font-weight: 600; }
+.portal-account { display: flex; align-items: center; gap: 20px; font-size: 12px; }
+.portal-account form { margin: 0; }
+.logout-button { border: 1px solid #ffffff66; border-radius: 5px; padding: 8px 13px; background: transparent; color: white; font: 600 12px 'DM Sans', Arial, sans-serif; cursor: pointer; }
+.logout-button:hover { background: #ffffff18; }
+.portal-shell { display: grid; min-height: calc(100vh - 72px); grid-template-columns: 230px minmax(0, 1fr); }
+.portal-sidebar { position: relative; display: flex; flex-direction: column; gap: 5px; border-right: 1px solid var(--portal-line); background: var(--portal-surface); padding: 30px 16px; }
+.sidebar-label { margin: 0 0 12px 12px; color: #99a4ac; font-size: 9px; font-weight: 700; letter-spacing: 1.4px; }
+.sidebar-link { display: flex; align-items: center; gap: 12px; border-radius: 6px; padding: 11px 12px; color: #576571; font-size: 12px; font-weight: 600; }
+.sidebar-link > span { width: 17px; color: #829098; text-align: center; font-size: 15px; }
+.sidebar-link:hover, .sidebar-link.active { background: var(--portal-tint); color: var(--portal-teal); }
+.sidebar-link.active > span { color: var(--portal-teal); }
+.sidebar-bottom { margin-top: auto; border-top: 1px solid var(--portal-line); padding: 19px 12px 0; color: var(--portal-muted); font-size: 11px; }
+.sidebar-bottom a:hover, .panel-heading > a:hover { color: var(--portal-teal); }
+.portal-main { width: 100%; min-width: 0; max-width: 1330px; margin: 0 auto; padding: 42px clamp(24px, 4vw, 58px) 55px; }
+.portal-page-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+.portal-eyebrow { margin: 0 0 8px; color: var(--portal-teal); font-size: 9px; font-weight: 700; letter-spacing: 1.5px; }
+.portal-page-heading h1 { margin: 0; color: var(--portal-navy); font-family: Manrope, Arial, sans-serif; font-size: 29px; letter-spacing: -.8px; }
+.portal-page-heading > div > p:last-child { margin: 9px 0 0; color: var(--portal-muted); font-size: 12px; }
+.manage-link { display: inline-flex; align-items: center; gap: 10px; border: 1px solid #d5e0dc; border-radius: 5px; padding: 10px 13px; background: var(--portal-surface); color: var(--portal-navy); font-size: 11px; font-weight: 600; white-space: nowrap; }
+.manage-link:hover { border-color: var(--portal-teal); color: var(--portal-teal); }
+.metric-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.metric-card { display: flex; min-height: 132px; flex-direction: column; align-items: flex-start; border: 1px solid var(--portal-line); border-radius: 8px; background: var(--portal-surface); padding: 17px; transition: transform .16s ease, box-shadow .16s ease; }
+.metric-card:hover { transform: translateY(-2px); box-shadow: 0 8px 22px #193b3010; }
+.metric-label { color: var(--portal-muted); font-size: 11px; font-weight: 600; }
+.metric-card strong { margin-top: 8px; color: var(--portal-navy); font: 700 28px Manrope, Arial, sans-serif; }
+.metric-foot { margin-top: auto; color: var(--portal-teal); font-size: 10px; font-weight: 600; }
+.recent-panel { margin-top: 22px; border: 1px solid var(--portal-line); border-radius: 8px; background: var(--portal-surface); padding: 21px 23px; }
+.panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding-bottom: 16px; }
+.panel-heading .portal-eyebrow { margin-bottom: 6px; }
+.panel-heading h2 { margin: 0; color: var(--portal-navy); font: 700 16px Manrope, Arial, sans-serif; }
+.panel-heading > a { color: var(--portal-teal); font-size: 11px; font-weight: 600; }
+.message-page-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+.message-page-panel { margin-top: 0; }
+.message-search-form { max-width: 650px; margin-bottom: 18px; }
+.message-search { max-width: 650px; }
+.message-search .form-control { min-width: 0; border-color: #d5e0dc; font-size: 12px; }
+.message-search .btn { font-size: 11px; }
+.message-search .btn-primary { border-color: var(--portal-teal); background: var(--portal-teal); }
+.message-search .btn-primary:hover { border-color: #066a67; background: #066a67; }
+.passenger-message-table-wrap { border-top: 1px solid #edf0ef; }
+.passenger-message-table { font-size: 11px; }
+.passenger-message-table th { color: var(--portal-muted); font-size: 10px; white-space: nowrap; }
+.passenger-message-table td { color: var(--portal-ink); }
+.passenger-message-table td a { color: var(--portal-teal); }
+.passenger-message-table .message-content { min-width: 220px; max-width: 420px; color: var(--portal-muted); line-height: 1.5; }
+.passenger-message-table .message-submitted { min-width: 130px; white-space: nowrap; }
+.message-pagination { display: flex; justify-content: flex-end; margin-top: 18px; }
+.message-pagination .page-link { color: var(--portal-teal); font-size: 11px; }
+.message-pagination .disabled .page-link { color: var(--portal-muted); }
+.empty-table-cell { padding: 28px !important; color: var(--portal-muted) !important; text-align: center; }
+.flight-table-responsive { max-width: 100%; }
+.flight-record-table { width: 100%; table-layout: fixed; font-size: .875rem; }
+.flight-record-table th { vertical-align: middle; }
+.flight-record-table td { vertical-align: middle; }
+.flight-record-table .flight-airline-column { width: 16%; }
+.flight-record-table .flight-number-column { width: 9%; }
+.flight-record-table .flight-route-column { width: 14%; }
+.flight-record-table .flight-time-column { width: 14%; }
+.flight-record-table .flight-status-column { width: 9%; }
+.flight-record-table .flight-actions-column { width: 18%; }
+.flight-record-table .flight-airline-content { display: inline-flex; align-items: center; gap: 5px; }
+.flight-record-table .flight-route-cell { overflow-wrap: anywhere; }
+.flight-record-table .flight-actions-cell .btn { padding: .2rem .35rem; font-size: .75rem; white-space: nowrap; }
+.flight-mobile-label { display: none; }
+.portal-record-table { width: 100%; table-layout: fixed; font-size: .875rem; }
+.portal-record-table th, .portal-record-table td { vertical-align: middle; overflow-wrap: anywhere; }
+.portal-record-table .record-actions-cell .btn { padding: .2rem .35rem; font-size: .75rem; white-space: nowrap; }
+.record-mobile-label { display: none; }
+.btn-portal-navy {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--portal-navy);
+  --bs-btn-border-color: var(--portal-navy);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #142f5b;
+  --bs-btn-hover-border-color: #142f5b;
+  --bs-btn-focus-shadow-rgb: 11, 31, 69;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #142f5b;
+  --bs-btn-active-border-color: #142f5b;
+}
+.airline-icon { display: inline-grid; width: 25px; height: 25px; place-items: center; border-radius: 6px; margin-right: 8px; background: var(--portal-tint); color: var(--portal-teal); }
+.airline-logo { width: 30px; height: 30px; margin-right: 6px; object-fit: contain; vertical-align: middle; }
+.portal-note { margin: 17px 0 0; color: #87939b; font-size: 10px; text-align: center; }
+.portal-login-page { min-height: 100vh; background: var(--portal-surface); }
+.login-layout { display: grid; min-height: 100vh; grid-template-columns: minmax(320px, .9fr) 1.1fr; }
+.login-intro { display: flex; flex-direction: column; justify-content: space-between; background: var(--portal-navy); padding: 38px clamp(30px, 6vw, 90px); color: white; }
+.login-intro > div { max-width: 480px; margin: auto 0; text-align: center; }
+.login-intro .portal-brand { margin-bottom: 28px; font-size: 30px; }
+.login-intro h1 { margin: 0 0 15px; font: 700 clamp(34px, 4vw, 49px)/1.1 Manrope, Arial, sans-serif; letter-spacing: -1.7px; }
+.login-description { max-width: 330px; margin: 0 auto; color: #c3cfda; font-size: 13px; line-height: 1.7; text-align: center; }
+.login-intro .portal-eyebrow { color: #9bd5c5; }
+.login-panel { display: grid; place-items: center; padding: 32px; }
+.login-card { width: min(100%, 380px); }
+.login-logo { display: block; width: 320px; height: auto; margin: 0 auto 24px; }
+.login-card > .portal-eyebrow { color: #1d4ed8; text-align: center; }
+.login-card h2 { margin: 0; color: var(--portal-navy); font: 700 23px Manrope, Arial, sans-serif; letter-spacing: -.5px; text-align: center; }
+.portal-field { margin-bottom: 17px; }
+.portal-field label { display: block; margin-bottom: 7px; color: #45535f; font-size: 11px; font-weight: 700; }
+.portal-field input { width: 100%; min-height: 42px; border: 1px solid #d9e1de; border-radius: 5px; padding: 10px 12px; color: var(--portal-ink); background: var(--portal-surface); font: 13px 'DM Sans', Arial, sans-serif; }
+.portal-field input:focus { border-color: var(--portal-teal); outline: 2px solid #087c7825; }
+.portal-button { display: flex; width: max-content; min-width: 130px; min-height: 43px; align-items: center; justify-content: center; gap: 14px; border: 0; border-radius: 5px; margin: 22px auto 0; padding: 0 14px; background: var(--portal-navy); color: white; font: 600 12px 'DM Sans', Arial, sans-serif; cursor: pointer; }
+.portal-button:hover { background: #142f5b; }
+.form-errors, .field-errors { color: #a33434; font-size: 11px; }
+.form-errors { margin-bottom: 16px; border-radius: 5px; background: #fff0ef; padding: 10px 12px; }
+.field-errors { margin-top: 5px; }
+.back-link { display: block; width: max-content; margin: 23px auto 0; color: var(--portal-muted); font-size: 11px; }
+.back-link:hover { color: var(--portal-teal); }
+.create-link { display: block; width: 100%; margin: 14px auto 0; color: var(--portal-teal); font-size: 11px; font-weight: 600; text-align: center; }
+.create-link:hover { color: var(--portal-navy); text-decoration: underline; }
+
+.role-select { display: flex; flex-direction: column; align-items: center; gap: 30px; width: 100%; margin: 0 auto 30px; }
+.role-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; width: min(100%, 700px); }
+.role-card { display: flex; flex-direction: column; align-items: center; gap: 14px; border: 1px solid var(--portal-line); border-radius: 10px; padding: 32px 24px; background: var(--portal-surface); text-align: center; cursor: pointer; transition: border-color .2s ease, box-shadow .2s ease, transform .1s ease; }
+.role-card:hover { border-color: var(--portal-teal); box-shadow: 0 6px 18px rgba(8, 124, 120, .08); transform: translateY(-2px); }
+.role-card:active { transform: scale(.98); }
+.role-card-icon { display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; margin-bottom: 6px; }
+.role-card-icon svg { width: 100%; height: 100%; }
+.role-card-icon.role-icon-group svg { position: absolute; width: 28px; height: 28px; }
+.role-card-icon.role-icon-group svg:nth-child(1) { left: 0; }
+.role-card-icon.role-icon-group svg:nth-child(2) { left: 7px; }
+.role-card-icon.role-icon-group svg:nth-child(3) { left: 14px; }
+.role-logo-img { width: 28px; height: 28px; }
+.role-card h2 { margin: 0 0 8px; font: 700 20px Manrope, Arial, sans-serif; letter-spacing: -.5px; color: var(--portal-navy); }
+.role-card p { margin: 0; color: var(--portal-muted); font-size: 12px; line-height: 1.5; }
+
+@media (max-width: 600px) {
+  .role-cards { grid-template-columns: 1fr; width: min(100%, 340px); }
+}
+
+@media (max-width: 900px) {
+  .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 650px) {
+  .portal-header { height: 64px; padding: 0 16px; }
+  .portal-brand { font-size: 15px; }
+  .portal-account { gap: 10px; font-size: 10px; }
+  .portal-shell { min-height: calc(100vh - 64px); grid-template-columns: minmax(0, 1fr); }
+  .portal-sidebar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; border-right: 0; border-bottom: 1px solid var(--portal-line); padding: 13px 15px; }
+  .sidebar-label, .sidebar-bottom { display: none; }
+  .sidebar-link { gap: 7px; padding: 9px; font-size: 10px; }
+  .portal-main { padding: 27px 16px 38px; }
+  .portal-page-heading { align-items: flex-start; flex-direction: column; }
+  .flight-table-responsive { overflow: visible; }
+  .portal-record-table-responsive { overflow: visible; }
+  .flight-record-table, .flight-record-table tbody { display: block; width: 100%; }
+  .flight-record-table colgroup { display: none; }
+  .flight-record-table thead { display: none; }
+  .flight-record-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    overflow: hidden;
+    border: 1px solid var(--portal-line);
+    border-radius: 7px;
+    margin-bottom: 12px;
+    background: var(--portal-surface);
+  }
+  .flight-record-table tbody td {
+    display: grid;
+    grid-template-columns: minmax(86px, .7fr) minmax(0, 1.3fr);
+    align-items: start;
+    gap: 8px;
+    border-bottom: 1px solid #edf0ef;
+    padding: 9px 12px;
+    overflow-wrap: anywhere;
+  }
+  .flight-record-table .flight-mobile-label {
+    display: block;
+    color: var(--portal-muted);
+    font-size: 10px;
+    font-weight: 700;
+  }
+  .flight-record-table tbody tr td:last-child { border-bottom: 0; }
+  .flight-record-table tbody td.empty-table-cell { display: block; text-align: center; }
+  .flight-record-table tbody td.empty-table-cell::before { content: none; }
+  .flight-record-table .flight-airline-content { flex-wrap: wrap; }
+  .flight-record-table .flight-actions-cell > div { justify-content: flex-start; }
+  .portal-record-table, .portal-record-table tbody { display: block; width: 100%; }
+  .portal-record-table thead { display: none; }
+  .portal-record-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    overflow: hidden;
+    border: 1px solid var(--portal-line);
+    border-radius: 7px;
+    margin-bottom: 12px;
+    background: var(--portal-surface);
+  }
+  .portal-record-table tbody td {
+    display: grid;
+    grid-template-columns: minmax(86px, .7fr) minmax(0, 1.3fr);
+    align-items: start;
+    gap: 8px;
+    border-bottom: 1px solid #edf0ef;
+    padding: 9px 12px;
+  }
+  .portal-record-table .record-mobile-label {
+    display: block;
+    color: var(--portal-muted);
+    font-size: 10px;
+    font-weight: 700;
+  }
+  .portal-record-table tbody tr td:last-child { border-bottom: 0; }
+  .portal-record-table tbody td.empty-table-cell { display: block; text-align: center; }
+  .portal-record-table .record-actions-cell > div { justify-content: flex-start; }
+  .message-page-actions { width: 100%; }
+  .message-search { flex-wrap: wrap; }
+  .message-search .form-control { flex-basis: 100%; }
+  .metric-grid { gap: 9px; }
+  .metric-card { min-height: 120px; padding: 13px; }
+  .recent-panel { padding: 17px 14px; }
+  .login-layout { grid-template-columns: 1fr; }
+  .login-intro { min-height: 210px; padding: 23px; }
+  .login-intro > div { margin: 30px 0 5px; }
+  .login-intro h1 { font-size: 32px; }
+  .login-panel { align-items: start; padding: 43px 24px; }
+}
+
+.theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; padding: 0; }
+.theme-icon-sun { display: none; }
+[data-theme="dark"] .theme-icon-sun { display: block; }
+[data-theme="dark"] .theme-icon-moon { display: none; }
+
+[data-theme="dark"] .portal-page-heading h1,
+[data-theme="dark"] .metric-card strong,
+[data-theme="dark"] .panel-heading h2,
+[data-theme="dark"] .login-card h2,
+[data-theme="dark"] .role-card h2,
+[data-theme="dark"] .manage-link { color: var(--portal-ink); }
+[data-theme="dark"] .sidebar-link { color: var(--portal-muted); }
+[data-theme="dark"] .portal-field label { color: var(--portal-ink); }
+[data-theme="dark"] .portal-field input { border-color: var(--portal-line); }
+[data-theme="dark"] .form-errors { background: #3d1512; }
+[data-theme="dark"] .message-search .form-control { border-color: var(--portal-line); }

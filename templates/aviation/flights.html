@@ -1,0 +1,39 @@
+{% extends 'aviation/base.html' %}
+{% load static %}
+{% block title %}Flights · Nepal Aviation Connect{% endblock %}
+{% block content %}
+<section class="page-heading flights-heading"><p class="eyebrow">PLAN YOUR JOURNEY</p><h1>Flight Information</h1><p>Showing flights for today, {{ today|date:"l, F j, Y" }} (Nepal time).</p></section>
+<section class="listing flight-listing">
+  {% for period in flight_periods %}
+    {% include 'aviation/flight_record_group.html' with section_id=period.id heading=period.title description=period.description records=period.records empty_title='No flights recorded for this period' empty_text='Verified domestic flight records for today will appear here.' %}
+  {% endfor %}
+</section>
+<section class="flight-sources" aria-labelledby="flight-sources-title">
+  <p class="eyebrow">Flight Information</p>
+  <h2 id="flight-sources-title">Flight Information</h2>
+  <p>Status estimates use scheduled times and update while this page is open. Delays and cancellations require manual updates; flights need a scheduled arrival time to change automatically to Landed.</p>
+  <div class="source-grid">
+    <a class="source-card" href="https://caanepal.gov.np/" target="_blank" rel="noopener noreferrer">
+      <strong>Civil Aviation Authority of Nepal (CAAN)</strong>
+      <span>Official aviation information, airport details, notices and regulations.</span>
+      <span class="card-link">Visit CAAN →</span>
+    </a>
+    <a class="source-card" href="https://tiairport.com.np/flight-information" target="_blank" rel="noopener noreferrer">
+      <strong>Tribhuvan International Airport (TIA)</strong>
+      <span>Airport information, arrivals, departures, passenger facilities and services.</span>
+      <span class="card-link">View TIA flight information →</span>
+    </a>
+    <a class="source-card" href="https://www.flightradar24.com/data/airports/ktm" target="_blank" rel="noopener noreferrer">
+      <strong>Flightradar24</strong>
+      <span>Live aircraft tracking, flight routes and an interactive flight map.</span>
+      <span class="card-link">View Flightradar24 →</span>
+    </a>
+    <a class="source-card" href="https://www.flightaware.com/live/airport/VNKT" target="_blank" rel="noopener noreferrer">
+      <strong>FlightAware</strong>
+      <span>Flight tracking, flight status, airport activity and flight history.</span>
+      <span class="card-link">View FlightAware →</span>
+    </a>
+  </div>
+</section>
+<script src="{% static 'aviation/flight-status.js' %}?v=2" defer></script>
+{% endblock %}

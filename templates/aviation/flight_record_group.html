@@ -1,0 +1,69 @@
+{% load static %}
+<section class="flight-group" aria-labelledby="{{ section_id }}">
+  {% if records %}
+    <details class="flight-group-details" open>
+      <summary class="flight-group-heading">
+        <div>
+          <h2 id="{{ section_id }}">{{ heading }}</h2>
+          <p>{{ description }}</p>
+        </div>
+        <span class="flight-record-count">{{ records|length }} record{{ records|length|pluralize }}</span>
+      </summary>
+      <div class="flight-record-table" role="table" aria-label="{{ heading }} domestic flight records">
+        <div class="flight-record-header" role="row">
+          <span role="columnheader">Airline</span>
+          <span role="columnheader">Flight No</span>
+          <span role="columnheader">Route</span>
+          <span role="columnheader">Departs</span>
+          <span role="columnheader">Arrivals</span>
+          <span role="columnheader">Aircraft</span>
+          <span role="columnheader">Status</span>
+        </div>
+{% for flight in records %}
+          <div class="flight-row" role="row">
+            <div class="flight-row-airline" role="cell" data-label="Airline">
+              <div class="airport-code flight-airline-icon" role="img" aria-label="{{ flight.airline }}">
+                {% if flight.airline|lower == 'buddha air' %}
+                  <img class="flight-airline-logo" src="{% static 'aviation/airlines/buddha-air.png' %}" alt="" aria-hidden="true">
+                {% elif flight.airline|lower == 'yeti airlines' %}
+                  <img class="flight-airline-logo" src="{% static 'aviation/airlines/yeti-airlines.png' %}" alt="" aria-hidden="true">
+                {% elif flight.airline|lower == 'shree airlines' %}
+                  <img class="flight-airline-logo" src="{% static 'aviation/airlines/shree-airlines.png' %}" alt="" aria-hidden="true">
+                {% else %}
+                  {{ flight.airline|slice:":1"|upper }}
+                {% endif %}
+              </div>
+            </div>
+            <div class="flight-row-number" role="cell" data-label="Flight No"><span class="flight-number">{{ flight.flight_number }}</span></div>
+            <p class="flight-route" role="cell" data-label="Route">{{ flight.origin.name }} ({{ flight.origin.iata_code }}) <span aria-hidden="true">→</span> {{ flight.destination.name }} ({{ flight.destination.iata_code }})</p>
+            <div class="flight-row-departs" role="cell" data-label="Departs">{{ flight.scheduled_at|date:"M j, Y · g:i A" }}</div>
+            <div class="flight-row-arrivals" role="cell" data-label="Arrivals">
+              {% if flight.scheduled_arrival_at %}{{ flight.scheduled_arrival_at|date:"M j, Y · g:i A" }}{% else %}Not listed{% endif %}
+            </div>
+            <div class="flight-row-aircraft" role="cell" data-label="Aircraft">{% if flight.aircraft_type %}{{ flight.aircraft_type }}{% else %}Not listed{% endif %}</div>
+            <div class="flight-row-status" role="cell" data-label="Status">
+              <p
+                class="flight-status"
+                data-flight-status
+                data-manual-status="{{ flight.status }}"
+                data-departure-time="{{ flight.scheduled_at|date:'U' }}"
+                data-arrival-time="{% if flight.scheduled_arrival_at %}{{ flight.scheduled_arrival_at|date:'U' }}{% endif %}"
+              ><span class="flight-status-label {% if flight.estimated_status == 'in_flight' %}flight-status-label--departed{% else %}flight-status-label--{{ flight.estimated_status }}{% endif %}" data-status-label>{{ flight.estimated_status_display }}</span></p>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </details>
+  {% else %}
+    <details class="flight-group-details" open>
+      <summary class="flight-group-heading">
+        <div>
+          <h2 id="{{ section_id }}">{{ heading }}</h2>
+          <p>{{ description }}</p>
+        </div>
+        <span class="flight-record-count">0 records</span>
+      </summary>
+      <div class="empty-state"><span class="feature-icon">✈</span><h3>{{ empty_title }}</h3><p>{{ empty_text }}</p></div>
+    </details>
+  {% endif %}
+</section>

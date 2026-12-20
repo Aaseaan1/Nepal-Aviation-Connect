@@ -1,0 +1,48 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customer Sign In · Nepal Aviation Connect</title>
+  <link rel="stylesheet" href="{% static 'aviation/admin-portal.css' %}?v=14">
+<script src="{% static 'aviation/theme.js' %}"></script>
+</head>
+<body class="portal-login-page">
+  <main class="login-layout">
+    <section class="login-intro">
+      <div>
+        <a class="portal-brand" href="{% url 'home' %}">Nepal Aviation Connect</a>
+        <h1>Welcome Back.</h1>
+        <p class="login-description">Sign in to your passenger support account.</p>
+      </div>
+    </section>
+    <section class="login-panel">
+      <div class="login-card">
+        <img class="login-logo" src="{% static 'aviation/nepal-aviation-connect-logo.png' %}" alt="Nepal Aviation Connect logo">
+        <p class="portal-eyebrow">WELCOME BACK</p>
+        <h2>Sign in to your account</h2>
+        <form method="post">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.GET.next|default:'' }}">
+          {% if form.non_field_errors %}
+            <div class="form-errors" role="alert">{{ form.non_field_errors }}</div>
+          {% endif %}
+          <div class="portal-field">
+            <input type="text" name="username" placeholder="Username" required>
+            {% if form.username.errors %}<div class="field-errors">{{ form.username.errors }}</div>{% endif %}
+          </div>
+          <div class="portal-field">
+            <input type="password" name="password" placeholder="Password" required>
+            {% if form.password.errors %}<div class="field-errors">{{ form.password.errors }}</div>{% endif %}
+          </div>
+          <button class="portal-button" type="submit">Sign in <span aria-hidden="true">→</span></button>
+          <p class="create-link"><a href="{% url 'customer_forgot_password' %}">Forgot Password?</a></p>
+        </form>
+        <a class="back-link" href="{% url 'home' %}">← Back to the website</a>
+        <p class="create-link">New user? <a href="{% url 'customer_register' %}">Create Account</a></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
