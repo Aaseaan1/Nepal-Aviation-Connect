@@ -1,0 +1,33 @@
+# Google Cloud Build config -> deploys to Cloud Run
+# Usage: gcloud builds submit --config cloudbuild.yaml
+
+timeout: 1200s
+
+substitutions:
+  _REGION: us-central1
+  _SERVICE_NAME: nepal-aviation-connect
+  _IMAGE: gcr.io/$PROJECT_ID/nepal-aviation-connect
+
+steps:
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['build', '-t', '$_IMAGE', '.']
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', '$_IMAGE']
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'deploy'
+      - '$_SERVICE_NAME'
+      - '--image'
+      - '$_IMAGE'
+      - '--region'
+      - '$_REGION'
+      - '--platform'
+      - 'managed'
+      - '--allow-unauthenticated'
+      - '--set-env-vars'
+      - 'USE_MYSQL=1,DEBUG=0,ALLOWED_HOSTS=*'
+
+images:
+  - '$_IMAGE'
